@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>에테르 가디언 (Ether Guardian) - 게임 기획서</title>
+    <style>
+        :root {
+            --bg-color: #0b0e14;
+            --panel-bg: #161b26;
+            --panel-border: #2a354a;
+            --accent-color: #00ffcc;
+            --accent-dim: #00b392;
+            --text-color: #e2e8f0;
+            --text-muted: #94a3b8;
+            --vanguard: #eab308;
+            --guard: #ef4444;
+            --defender: #3b82f6;
+            --sniper: #10b981;
+            --caster: #a855f7;
+            --medic: #22c55e;
+            --supporter: #ec4899;
+            --specialist: #f97316;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            border-bottom: 2px solid var(--panel-border);
+            padding-bottom: 30px;
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+
+        .game-logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
+            margin-bottom: 5px;
+        }
+
+        .game-logo span {
+            color: var(--accent-color);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        section {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 12px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #cbd5e1;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        li {
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        li::before {
+            content: '■';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-size: 0.8rem;
+            top: 2px;
+        }
+
+        .highlight {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--panel-border);
+        }
+
+        th {
+            background-color: rgba(0, 255, 204, 0.05);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        .bg-vanguard { background-color: var(--vanguard); color: #000; }
+        .bg-guard { background-color: var(--guard); }
+        .bg-defender { background-color: var(--defender); }
+        .bg-sniper { background-color: var(--sniper); }
+        .bg-caster { background-color: var(--caster); }
+        .bg-medic { background-color: var(--medic); }
+        .bg-supporter { background-color: var(--supporter); }
+        .bg-specialist { background-color: var(--specialist); }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            body {
+                padding: 20px 10px;
+            }
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 50px;
+            border-top: 1px solid var(--panel-border);
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="game-logo">Ether <span>Guardian</span></div>
+        <div class="subtitle">어반 판타지 포스트 아포칼립스 타워 디펜스 게임 기획서</div>
+    </header>
+
+    <section>
+        <h2>1. 개요 및 세계관</h2>
+        <p><strong>타이틀:</strong> 에테르 가디언 (Ether Guardian)</p>
+        <p><strong>장르:</strong> 어반 판타지 / 전략 타워 디펜스</p>
+        <p><strong>세계관:</strong> 수수께끼의 신재생 에너지 <span class="highlight">'에테르(Ether)'</span>의 폭주로 인해 문명이 무너진 포스트 아포칼립스 세계. 플레이어는 관리자(가디언)가 되어 오염된 변이체들로부터 인류 최후의 정화 구역을 사수하고, 다양한 능력을 가진 오퍼레이터들을 지휘하여 전장을 통제해야 합니다.</p>
+    </section>
+
+    <section>
+        <h2>2. 핵심 시스템 (Core Gameplay)</h2>
+        <ul>
+            <li><strong>코스트(DP) 관리:</strong> 시간 경과 및 특정 유닛의 스킬을 통해 획득하는 배정 포인트(DP)를 소모하여 오퍼레이터를 전장에 배치합니다.</li>
+            <li><strong>방향 배치 시스템:</strong> 오퍼레이터를 타일에 배치할 때 상/하/좌/우 중 <span class="highlight">공격 방향을 커스텀 지정</span>합니다. 사거리와 방향의 조합이 전략의 핵심이 됩니다.</li>
+            <li><strong>저지수(Block) 개념:</strong> 근접 오퍼레이터들은 적을 저지할 수 있는 고유의 체수를 가집니다. 저지수가 가득 차면 뒤로 오는 적을 놓치게 됩니다.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>3. 오퍼레이터 클래스 분류</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 20%;">클래스</th>
+                    <th style="width: 25%;">주요 역할</th>
+                    <th>상세 특징</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="badge bg-vanguard">Vanguard</span></td>
+                    <td>선봉 / 코스트 수급</td>
+                    <td>낮은 배치 코스트를 가지며, 초반 전선 유지 및 DP를 추가 획득하는 스킬 보유.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge bg-guard">Guard</span></td>
+                    <td>전위 / 근접 딜러</td>
+                    <td>강력한 물리/마법 근접 공격력을 지니며 오염된 변이체들을 직접 섬멸.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge bg-defender">Defender</span></td>
+                    <td>중장 / 탱커</td>
+                    <td>높은 체력과 방어력, 많은 저지수(기본 3저지)를 활용해 적의 진격을 저지.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge bg-sniper">Sniper</span></td>
+                    <td>스나이퍼 / 원거리 물리</td>
+                    <td>넓은 공격 범위를 가지며, 공중 비행 유닛을 최우선적으로 타격.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge bg-caster">Caster</span></td>
+                    <td>캐스터 / 원거리 마법</td>
+                    <td>방어력이 높은 중장갑 변이체들을 무력화하는 고화력 에테르 마법 공격.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge bg-medic">Medic</span></td>
+                    <td>메딕 / 힐러</td>
+                    <td>아군의 체력을 지속해서 회복시키며 오염 대미지를 상쇄하는 필수 클래스.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge bg-supporter">Supporter</span></td>
+                    <td>서포터 / 보조</td>
+                    <td>적에게 감속/취약 디버프를 부여하거나 아군의 공격력을 증폭시키는 유틸리티 요원.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge bg-specialist">Specialist</span></td>
+                    <td>특수 / 변수 창출</td>
+                    <td>낙사 구역으로 적을 밀치거나 당기기, 혹은 빠른 재배치 시간을 이용한 게릴라전 수행.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>4. 에테르 가디언만의 차별화 기믹</h2>
+        <div class="grid-2">
+            <div>
+                <p class="highlight" style="font-size: 1.1rem; margin-bottom: 5px;">■ 실시간 에테르 오염도</p>
+                <p>전장의 특정 타일은 주기적으로 에테르 폭주가 일어나며 오염 구역으로 변합니다. 오염 구역 위에 배치된 오퍼레이터는 지속 피해를 입지만, 정화형 메딕이나 정화 장치를 통해 타일을 정화하면 아군에게 강력한 버프 타일로 전환됩니다.</p>
+            </div>
+            <div>
+                <p class="highlight" style="font-size: 1.1rem; margin-bottom: 5px;">■ 상호작용 연쇄 스킬 (Combo)</p>
+                <p>특정 오퍼레이터 간의 시너지를 극대화하는 시스템입니다. 예를 들어, 디펜더가 적을 저지하고 있는 상태에서 스나이퍼의 스킬이 교차 작용하면 '연쇄 폭발'이 일어나 광역 대미지를 주는 등 능동적인 조합 플레이를 요구합니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>5. 초기 개발 로드맵</h2>
+        <ul>
+            <li><strong>Phase 1: 핵심 로직 구현</strong> - 그리드 타일 기반 맵, 타일별 유닛 배치, 적 동선 AI 및 목적지 돌파 시스템 구축</li>
+            <li><strong>Phase 2: 클래스 및 스탯 설계</strong> - 8개 클래스의 기초 스탯 테이블 및 방향성 사거리 연산 시스템 구현</li>
+            <li><strong>Phase 3: 기믹 및 아트 워크</strong> - 에테르 오염 타일 연산, 스킬 이펙트 및 사이버펑크 스타일의 테크니컬 UI 적용</li>
+        </ul>
+    </section>
+
+    <div class="footer">
+        &copy; 2026 Ether Guardian Project. All Rights Reserved. Confidential Document.
+    </div>
+</div>
+
+</body>
+</html>
